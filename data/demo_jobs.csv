@@ -1,0 +1,17 @@
+title,company,country,location,description,posted_date,url,source
+Junior AI Engineer,Northstar Demo Labs,Netherlands,Amsterdam,"Develop machine learning models using Python, scikit-learn and Git. Experience with Docker and REST APIs is useful.",2026-12-10,,Synthetic demonstration
+Junior Data Engineer,Atlas Demo Data,Netherlands,Delft,"Build ETL pipelines in Python and SQL. Work with PostgreSQL, Docker, GitHub Actions and data quality checks.",2026-12-11,,Synthetic demonstration
+Data Analyst,Harbor Demo Analytics,Belgium,Ghent,"Analyze data using SQL, Excel, Power BI and statistics. Create data visualisation dashboards.",2026-12-09,,Synthetic demonstration
+Machine Learning Engineer,Northstar Demo Labs,Netherlands,Utrecht,"Build machine learning and deep learning solutions with Python, PyTorch, MLOps and AWS.",2026-12-12,,Synthetic demonstration
+Junior Backend Developer,Maple Demo Software,Belgium,Antwerp,"Create REST APIs with Python, FastAPI, PostgreSQL and Git. Use Docker and CI/CD.",2026-12-13,,Synthetic demonstration
+AI Research Engineer,Fjord Demo Research,Netherlands,Eindhoven,"Research natural language processing, LLMs and retrieval-augmented generation. Python, TensorFlow and data quality are valued.",2026-12-08,,Synthetic demonstration
+Junior GIS Analyst,Delta Demo Maps,Netherlands,Rotterdam,"Analyze GIS and remote sensing datasets with Python, GeoPandas, QGIS and SQL.",2026-12-05,,Synthetic demonstration
+BI Developer,Cedar Demo Insights,Belgium,Brussels,"Design data modelling solutions using SQL, Power BI, Azure, Excel and data visualization.",2026-12-04,,Synthetic demonstration
+Cloud Data Engineer,Atlas Demo Data,Netherlands,Amsterdam,"Build ETL and ELT with Apache Spark, Airflow, dbt, Python, SQL and Azure. Ensure data quality.",2026-12-14,,Synthetic demonstration
+Graduate Software Engineer,Linden Demo Systems,Germany,Cologne,"Build applications using Java, Git, Linux, SQL and CI/CD.",2026-12-07,,Synthetic demonstration
+Data Scientist,Orchard Demo AI,Belgium,Leuven,"Use Python, pandas, NumPy, machine learning, XGBoost, SHAP and statistics to develop explainable models.",2026-12-15,,Synthetic demonstration
+Full Stack Developer,River Demo Digital,Netherlands,The Hague,"Build React and TypeScript interfaces with REST APIs and PostgreSQL. Use Git and Docker.",2026-12-06,,Synthetic demonstration
+Junior Data Analyst,Harbor Demo Analytics,Belgium,Kortrijk,"Process CSV datasets using Python, pandas, SQL, Excel and Tableau. Apply data quality checks.",2026-12-16,,Synthetic demonstration
+Automation Engineer,Cedar Demo Insights,Belgium,Mechelen,"Automate document workflows using OCR, Python, REST APIs and natural language processing.",2026-12-17,,Synthetic demonstration
+ML Developer,Fjord Demo Research,Netherlands,Delft,"Develop machine learning prototypes using Python, scikit-learn, TensorFlow, Streamlit and Git.",2026-12-17,,Synthetic demonstration
+Operations Data Specialist,Birch Demo Operations,Germany,Aachen,"Improve operational data quality using Excel, SQL, PostgreSQL and Power BI.",2026-12-06,,Synthetic demonstration

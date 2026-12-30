@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Market Intelligence</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<main class="shell">
+  <aside class="sidebar" aria-label="Analysis configuration">
+    <div class="brand"><div class="logo" aria-hidden="true"><span></span><span></span><span></span></div><div><strong>Market intelligence</strong><small>Career analytics</small></div></div>
+    <section class="panel-block">
+      <h2>Data source</h2>
+      <p class="muted">Explore the demo or import vacancies you are authorized to use.</p>
+      <button id="load-demo" class="quiet full" type="button">Load synthetic demo</button>
+      <label class="upload" for="jobs-file"><span class="upload-icon" aria-hidden="true">↑</span><strong>Choose vacancy CSV</strong><span id="jobs-filename">Up to 2 MB · 2,000 rows</span></label>
+      <input id="jobs-file" type="file" accept=".csv,text/csv" class="file-input">
+      <a class="small-link" href="/static/jobs_template.csv" download>Download vacancy template</a>
+    </section>
+    <section class="panel-block">
+      <h2>Your skill profile</h2>
+      <p class="muted">Select the skills you can demonstrate. Edit the example profile before using real data.</p>
+      <label for="skill-search" class="sr-only">Find a skill to add</label>
+      <select id="skill-search"><option value="">Add a skill...</option></select>
+      <div id="profile-skills" class="chips" aria-live="polite"></div>
+      <button class="text-button" id="clear-skills">Clear skills</button>
+    </section>
+    <section class="panel-block">
+      <h2>Sponsor reference <span class="optional">Optional</span></h2>
+      <p class="muted">Import an authorized Dutch recognized-sponsor CSV to check exact company-name matches.</p>
+      <label class="upload sponsor-upload" for="sponsor-file"><span class="upload-icon" aria-hidden="true">↑</span><strong>Choose sponsor CSV</strong><span id="sponsor-filename">No reference loaded</span></label>
+      <input id="sponsor-file" type="file" accept=".csv,text/csv" class="file-input">
+      <div class="action-line"><button class="text-button" id="demo-sponsors">Use fictional example</button><button class="text-button" id="clear-sponsors">Clear</button></div>
+      <a class="small-link" href="/static/sponsors_template.csv" download>Download sponsor template</a>
+    </section>
+    <button class="primary full" id="analyze" type="button">Analyze vacancies <span aria-hidden="true">→</span></button>
+    <p class="fineprint">CSV content is analyzed in memory. Do not upload personal or restricted information to a hosted instance.</p>
+  </aside>
+  <section class="content">
+    <header class="top">
+      <div><p class="eyebrow">Career intelligence</p><h1>Job market overview</h1><p class="subtitle">Discover skill demand and compare opportunities with your skill profile.</p></div>
+      <div class="mode" id="data-mode"><span class="mode-dot"></span> Synthetic demo</div>
+    </header>
+    <div id="message" role="status" class="message" hidden></div>
+    <div class="metric-grid" aria-label="Metrics">
+      <article class="metric"><span class="metric-label">Vacancies</span><strong id="metric-count">—</strong><span class="metric-note" id="metric-count-note">Analyzed results</span></article>
+      <article class="metric"><span class="metric-label">Employers</span><strong id="metric-employers">—</strong><span class="metric-note">Distinct company names</span></article>
+      <article class="metric"><span class="metric-label">Mean skill coverage</span><strong id="metric-score">—</strong><span class="metric-note">Detected skill mentions</span></article>
+      <article class="metric"><span class="metric-label">Registry name matches</span><strong id="metric-sponsor">—</strong><span class="metric-note" id="metric-sponsor-note">Optional Dutch sponsor reference</span></article>
+    </div>
+    <section class="card filter-card" aria-label="Filter results">
+      <div class="filter-heading"><h2>Explore vacancies</h2><button class="text-button" id="reset-filters">Reset filters</button></div>
+      <div class="filters">
+        <label>Search<input id="query" type="search" placeholder="Role, employer or skill"></label>
+        <label>Country<select id="country"><option value="">All countries</option></select></label>
+        <label>Minimum coverage<select id="min-score"><option value="0">Any coverage</option><option value="25">25% or more</option><option value="50">50% or more</option><option value="75">75% or more</option></select></label>
+        <label>Sponsor reference<select id="sponsor-filter"><option value="">Any signal</option><option>Registry name match</option><option>No exact match</option><option>Not checked</option><option>Not applicable</option></select></label>
+      </div>
+    </section>
+    <div class="insights">
+      <section class="card chart-card"><div class="section-head"><div><h2>Most mentioned skills</h2><p>Number of filtered vacancies mentioning each skill.</p></div><span class="tag green">Demand</span></div><div id="skill-chart" class="bar-list" aria-label="Skill demand bar chart"></div></section>
+      <section class="card chart-card"><div class="section-head"><div><h2>Skills to explore</h2><p>Frequently mentioned skills not selected in your profile.</p></div><span class="tag amber">Gaps</span></div><div id="gap-chart" class="bar-list" aria-label="Skills gaps bar chart"></div></section>
+    </div>
+    <section class="card results-card">
+      <div class="section-head result-head"><div><h2>Ranked opportunities</h2><p id="result-count" aria-live="polite">Loading…</p></div><button id="download" class="quiet" disabled>Export filtered CSV <span aria-hidden="true">↓</span></button></div>
+      <div class="table-scroll"><table><thead><tr><th>Opportunity</th><th>Skill coverage</th><th>Matched skills</th><th>Sponsor reference</th></tr></thead><tbody id="results"></tbody></table></div>
+      <div id="empty" class="empty" hidden>No vacancies match the selected filters. Try removing filters.</div>
+      <div id="pagination" class="pagination" hidden><button class="quiet" id="show-more">Show more results</button></div>
+      <p class="footnote">Coverage = overlapping selected skills ÷ all recognized skill mentions. It is not a hiring probability or a substitute for checking the vacancy. An employer registry name match does not establish sponsorship for a specific job.</p>
+    </section>
+    <footer><span>Local MVP · 0.1.0</span><span id="quality">Data quality: awaiting analysis</span></footer>
+  </section>
+</main>
+<script src="/static/ui-core.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
